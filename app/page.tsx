@@ -33,7 +33,6 @@ export default function Home() {
   return (
     <main className="w-full py-2">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-
       <section aria-labelledby="bio-heading">
         <h2 id="bio-heading" className="text-base font-medium text-foreground">
           Bio
