@@ -38,8 +38,8 @@ export default function Home() {
           Bio
         </h2>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-          I&apos;m a Software Developer focused on AI, working on enterprise web products and AI-powered healthcare software. I work across React,
-          Next.js, and .NET, building interfaces and systems used in real-world workflows.
+          I&apos;m a Software Developer focused on AI, building intelligent, scalable software that solves real-world problems. My work spans enterprise
+          applications, AI-driven solutions, and healthcare technology, with an emphasis on innovation, performance, and usability.
         </p>
         <nav aria-label="Explore portfolio" className="mt-6">
           <ul className="space-y-2">
