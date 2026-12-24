@@ -37,16 +37,10 @@ export default function Home() {
         <h2 id="bio-heading" className="text-base font-medium text-foreground">
           Bio
         </h2>
-        <div className="mt-3 space-y-4 text-base leading-relaxed text-muted-foreground">
-          <p>
-            I&apos;m a Software Developer focused on AI, working on enterprise web products and AI-powered healthcare software. I work across React,
-            Next.js, and .NET, building interfaces and systems used in real-world workflows.
-          </p>
-          <p>
-            I&apos;m exploring agentic AI and intelligent automation through practical projects with Python, FastAPI, RAG, and LLM workflows.
-            I care about useful tools, clean interfaces, and software that stays simple to understand and maintain.
-          </p>
-        </div>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          I&apos;m a Software Developer focused on AI, working on enterprise web products and AI-powered healthcare software. I work across React,
+          Next.js, and .NET, building interfaces and systems used in real-world workflows.
+        </p>
         <nav aria-label="Explore portfolio" className="mt-6">
           <ul className="space-y-2">
             {pages.map((page) => (

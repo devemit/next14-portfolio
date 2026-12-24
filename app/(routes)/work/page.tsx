@@ -1,8 +1,8 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import ProjectCard from '@/components/project-card'
-import GithubActivity from '@/components/github-activity'
-import { experiences, projects } from '@/utils/projects'
+import ProjectLinks from '@/components/project-links'
+import { experiences, featuredProjects, otherProjects } from '@/utils/projects'
 import { createPageMetadata } from '@/lib/site'
 
 export const metadata: Metadata = createPageMetadata(
@@ -13,53 +13,53 @@ export const metadata: Metadata = createPageMetadata(
 
 const formatTime = (time: string) => (time.startsWith("'") ? time : time.replace(/^(\d{2})/, "'$1"))
 
-const page = () => {
+export default function Work() {
   return (
-    <div className="space-y-12 text-foreground">
-      <section className="space-y-6">
-        <h2 className="text-xl italic text-[#e87d7d]">work / github activity</h2>
-        <div className="space-y-8">
+    <main className="space-y-12 pb-4 text-foreground sm:space-y-16">
+      <section className="space-y-4" aria-labelledby="experience-heading">
+        <h1 id="experience-heading" className="text-xl font-semibold text-[#963f3f] dark:text-[#e87d7d]">
+          Experience
+        </h1>
+        <div className="space-y-6">
           {experiences.map((experience) => (
             <article key={experience.workplace} className="space-y-2">
-              <Link
-                href={experience.href}
-                className="inline-flex items-center text-base font-semibold text-foreground hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>{experience.workplace}</span>
-              </Link>
-              <div className="text-muted-foreground">
-                <div className="text-sm lowercase">{experience.position}</div>
-                <div className="text-sm lowercase text-muted-foreground/80">{formatTime(experience.time)}</div>
-              </div>
-              <p className="text-sm lowercase leading-relaxed text-muted-foreground">{experience.description}</p>
+              <h2 className="text-base font-semibold">
+                <Link href={experience.href} className="underline-offset-4 hover:underline" target="_blank" rel="noopener noreferrer">
+                  {experience.workplace}
+                </Link>
+              </h2>
+              <p className="flex flex-wrap gap-x-2 text-sm text-foreground/65">
+                <span>{experience.position}</span>
+                <span>{formatTime(experience.time)}</span>
+              </p>
+              <p className="text-sm leading-relaxed text-muted-foreground">{experience.description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <h2 className="text-sm text-muted-foreground">projects</h2>
-      <section className="grid gap-x-6 gap-y-1 md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.title}
-            title={project.title}
-            description={project.description}
-            imgUrl={project.imgUrl}
-            gallery={project.gallery}
-            videoUrl={project.videoUrl}
-            cropVideoTop={project.cropVideoTop}
-            preserveImageAspect={project.preserveImageAspect}
-            seeCode={project.seeCode}
-            liveSite={project.liveSite}
-            tech={project.tech}
-            status={project.status}
-          />
+      <section className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10" aria-label="Featured projects">
+        {featuredProjects.map((project) => (
+          <ProjectCard key={project.title} {...project} />
         ))}
       </section>
-      <GithubActivity />
-    </div>
+
+      <section aria-labelledby="other-projects-heading">
+        <h2 id="other-projects-heading" className="text-base font-semibold text-[#963f3f] dark:text-[#e87d7d]">
+          Other projects
+        </h2>
+        <ul className="mt-3 divide-y divide-border border-y border-border">
+          {otherProjects.map((project) => (
+            <li key={project.title} className="flex flex-col gap-2 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-6">
+              <div className="min-w-0 space-y-1">
+                <h3 className="text-base font-medium leading-tight">{project.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+              </div>
+              <ProjectLinks {...project} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   )
 }
-export default page

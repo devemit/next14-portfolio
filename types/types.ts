@@ -8,11 +8,10 @@ export interface ProjectProps {
     label: string
   }[]
   videoUrl?: string
-  cropVideoTop?: boolean
   preserveImageAspect?: boolean
   tech: string[]
   liveSite?: string
+  liveSiteLabel?: string
   seeCode?: string
-  homepageOutcome?: string
   description: string
 }
