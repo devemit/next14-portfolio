@@ -1,7 +1,7 @@
 export interface ProjectProps {
   title: string
   status?: string
-  imgUrl: string
+  imgUrl?: string
   gallery?: {
     src: string
     alt: string

@@ -11,10 +11,12 @@ import { site } from '@/lib/site'
 
 import './globals.css'
 
-const iowanOldStyle = localFont({
-  src: '../public/fonts/iowanoldstyle_bold.otf',
+const bricolageGrotesque = localFont({
+  src: '../public/fonts/BricolageGrotesque-Variable.ttf',
+  weight: '200 800',
+  variable: '--font-bricolage-grotesque',
   display: 'swap',
-  fallback: ['Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Georgia', 'serif'],
+  fallback: ['system-ui', 'sans-serif'],
 })
 
 export const metadata: Metadata = {
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={iowanOldStyle.className}>
+    <html lang="en" suppressHydrationWarning className={`${bricolageGrotesque.variable} font-sans`}>
       <body className="bg-background text-foreground">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <Suspense fallback={<Loading />}>

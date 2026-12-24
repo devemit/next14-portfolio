@@ -10,15 +10,15 @@ export const metadata: Metadata = createPageMetadata(
 const capabilities = [
   {
     title: 'AI & backend',
-    skills: ['Python', 'FastAPI', 'LLM APIs', 'RAG', 'PostgreSQL + pgvector', 'ASP.NET Core'],
+    skills: ['Python', 'FastAPI', 'LLM APIs', 'RAG', 'PostgreSQL + pgvector', 'Vector search & reranking', 'ASP.NET Core'],
   },
   {
     title: 'Frontend',
-    skills: ['TypeScript', 'React', 'Next.js', 'Blazor', 'Tailwind CSS'],
+    skills: ['TypeScript', 'React', 'Next.js', 'Vite', 'TanStack Query', 'i18next', 'Blazor', 'Tailwind CSS'],
   },
   {
     title: 'Data & delivery',
-    skills: ['PostgreSQL', 'Prisma', 'SQLAlchemy', 'Docker', 'Git'],
+    skills: ['PostgreSQL', 'Prisma', 'SQLAlchemy', 'Alembic', 'Docker', 'Git', 'Azure DevOps'],
   },
 ]
 

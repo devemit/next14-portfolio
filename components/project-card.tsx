@@ -25,14 +25,11 @@ export default function ProjectCard({
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const images = gallery?.length
     ? gallery
-    : [
-        {
-          src: imgUrl,
-          alt: `${title} project preview`,
-          label: title,
-        },
-      ]
+    : imgUrl
+      ? [{ src: imgUrl, alt: `${title} project preview`, label: title }]
+      : []
   const activeImage = images[activeImageIndex]
+  const hasMedia = Boolean(videoUrl || activeImage)
   const hasGallery = !videoUrl && images.length > 1
   const imageCount = images.length
 
@@ -73,60 +70,62 @@ export default function ProjectCard({
         <h2 className="text-base font-semibold text-foreground">{title}</h2>
         {status && <span className="rounded-md bg-red-900/30 px-2 py-1 text-xs text-red-200">{status}</span>}
       </div>
-      <div className="relative my-3 aspect-video w-full overflow-hidden rounded-lg border border-border bg-card hover:border-muted-foreground/50">
-        {videoUrl ? (
-          <video
-            src={videoUrl}
-            poster={imgUrl}
-            aria-label={`${title} project preview`}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className={`w-full object-fill ${cropVideoTop ? 'h-[104%] -translate-y-[4%]' : 'h-full'}`}
-          />
-        ) : (
-          <Image
-            src={activeImage.src}
-            alt={activeImage.alt}
-            fill
-            className={preserveImageAspect ? 'object-cover object-top' : 'object-fill'}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
-        )}
-        <button
-          type="button"
-          onClick={() => setIsMediaOpen(true)}
-          aria-label={`Open a larger ${videoUrl ? 'video' : activeImage.label} preview of ${title}`}
-          className="absolute inset-0 z-10 cursor-zoom-in"
-        >
-          <span className="sr-only">Open preview</span>
-        </button>
-        {hasGallery && (
-          <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-black/75 p-1 text-white shadow-lg backdrop-blur-sm">
-            <button
-              type="button"
-              onClick={showPreviousImage}
-              aria-label={`Show previous ${title} screenshot`}
-              className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/15"
-            >
-              <FiChevronLeft aria-hidden="true" />
-            </button>
-            <span className="min-w-20 px-1 text-center text-xs font-medium">
-              {activeImage.label} {activeImageIndex + 1}/{images.length}
-            </span>
-            <button
-              type="button"
-              onClick={showNextImage}
-              aria-label={`Show next ${title} screenshot`}
-              className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/15"
-            >
-              <FiChevronRight aria-hidden="true" />
-            </button>
-          </div>
-        )}
-      </div>
+      {hasMedia && (
+        <div className="relative my-3 aspect-video w-full overflow-hidden rounded-lg border border-border bg-card hover:border-muted-foreground/50">
+          {videoUrl ? (
+            <video
+              src={videoUrl}
+              poster={imgUrl}
+              aria-label={`${title} project preview`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className={`w-full object-fill ${cropVideoTop ? 'h-[104%] -translate-y-[4%]' : 'h-full'}`}
+            />
+          ) : (
+            <Image
+              src={activeImage.src}
+              alt={activeImage.alt}
+              fill
+              className={preserveImageAspect ? 'object-cover object-top' : 'object-fill'}
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+          )}
+          <button
+            type="button"
+            onClick={() => setIsMediaOpen(true)}
+            aria-label={`Open a larger ${videoUrl ? 'video' : activeImage.label} preview of ${title}`}
+            className="absolute inset-0 z-10 cursor-zoom-in"
+          >
+            <span className="sr-only">Open preview</span>
+          </button>
+          {hasGallery && (
+            <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-black/75 p-1 text-white shadow-lg backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={showPreviousImage}
+                aria-label={`Show previous ${title} screenshot`}
+                className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/15"
+              >
+                <FiChevronLeft aria-hidden="true" />
+              </button>
+              <span className="min-w-20 px-1 text-center text-xs font-medium">
+                {activeImage.label} {activeImageIndex + 1}/{images.length}
+              </span>
+              <button
+                type="button"
+                onClick={showNextImage}
+                aria-label={`Show next ${title} screenshot`}
+                className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/15"
+              >
+                <FiChevronRight aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
       <div className="pb-4">
         <TruncatedText text={description} maxLength={320} className="my-2 text-sm text-muted-foreground" />
         <div className="my-3">
@@ -135,35 +134,38 @@ export default function ProjectCard({
               {el}
             </button>
           ))}
-          <div className="mt-4 flex gap-4">
-            {seeCode ? (
-              <Button to={seeCode}>See Code</Button>
-            ) : (
-              <button
-                type="button"
-                disabled
-                className="flex cursor-not-allowed items-center gap-2 whitespace-nowrap rounded border border-border bg-card px-2 py-1 text-xs text-card-foreground opacity-50 xl:text-sm"
-              >
-                See Code
-                <FiArrowUpRight />
-              </button>
-            )}
-            {liveSite ? (
-              <Button to={liveSite}>Live Preview</Button>
-            ) : (
-              <button
-                type="button"
-                disabled
-                className="flex cursor-not-allowed items-center gap-2 whitespace-nowrap rounded border border-border bg-card px-2 py-1 text-xs text-card-foreground opacity-50 xl:text-sm"
-              >
-                Live Preview
-                <FiArrowUpRight />
-              </button>
-            )}
-          </div>
+          {(seeCode || liveSite) && (
+            <div className="mt-4 flex gap-4">
+              {seeCode ? (
+                <Button to={seeCode}>See Code</Button>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="flex cursor-not-allowed items-center gap-2 whitespace-nowrap rounded border border-border bg-card px-2 py-1 text-xs text-card-foreground opacity-50 xl:text-sm"
+                >
+                  See Code
+                  <FiArrowUpRight />
+                </button>
+              )}
+              {liveSite ? (
+                <Button to={liveSite}>Live Preview</Button>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="flex cursor-not-allowed items-center gap-2 whitespace-nowrap rounded border border-border bg-card px-2 py-1 text-xs text-card-foreground opacity-50 xl:text-sm"
+                >
+                  Live Preview
+                  <FiArrowUpRight />
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
-      {isMediaOpen &&
+      {hasMedia &&
+        isMediaOpen &&
         createPortal(
           <div
             role="dialog"

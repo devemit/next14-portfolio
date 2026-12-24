@@ -38,6 +38,20 @@ The project explores applied AI concepts including RAG, vector search, document 
       'SylvOps is a local-first developer tool for supervising interactive AI coding-agent sessions in isolated Git worktrees. Its native desktop and keyboard-first TUI clients provide one place to organize repositories, branches, checkouts, and persistent Shell, Codex, or Claude Code sessions. An authoritative local daemon owns each terminal and process tree, so sessions keep running when a client disconnects and can be reattached later, while SQLite persistence and local IPC keep workspace state on the developer\'s machine.',
   },
   {
+    title: 'LexAI',
+    status: 'In development',
+    gallery: [
+      {
+        src: '/projects/lexai-placeholder.png',
+        alt: 'Illustration of a magnifying glass highlighting a passage in court documents',
+        label: 'cover illustration',
+      },
+    ],
+    tech: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'FastAPI', 'PostgreSQL + pgvector', 'Azure DevOps'],
+    description:
+      'LexAI is a multilingual legal research platform for European court decisions. I worked across the React frontend and FastAPI backend on registration, sign-in, session management, and password recovery. The backend retrieves and reranks relevant passages and generates answers with citations.',
+  },
+  {
     title: 'Aduvi – White-label CRM Platform',
     status: '',
     imgUrl: 'https://i.postimg.cc/jjcfD3gv/screencapture-aduvi-2025-11-01-18-09-31-2.png',

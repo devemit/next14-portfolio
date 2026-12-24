@@ -7,7 +7,7 @@ import { createPageMetadata } from '@/lib/site'
 
 export const metadata: Metadata = createPageMetadata(
   'Work',
-  'Software projects and professional experience by Mitko Iliev, featuring SylvOps developer tooling for AI coding agents, RAG workflows, and React and .NET applications.',
+  'Software projects and professional experience by Mitko Iliev, including LexAI legal research, SylvOps developer tooling, and React and .NET applications.',
   '/work',
 )
 
